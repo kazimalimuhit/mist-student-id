@@ -9,26 +9,14 @@ const PRIVATE_KEY_STORE_KEY = "demo_student_device_private_key_v1";
 const PASS_STORAGE_KEY = "demo_student_signed_pass_v1";
 const SERVER_URL_STORAGE_KEY = "demo_student_server_url_v1";
 
+export const PUBLIC_DEFAULT_SERVER_URL = "https://mist-student-id-server.onrender.com";
+
 function detectDefaultServerUrl() {
   const configuredUrl = process.env.EXPO_PUBLIC_SERVER_URL;
   if (typeof configuredUrl === "string" && configuredUrl.trim().length > 0) {
     return configuredUrl.trim().replace(/\/+$/, "");
   }
-
-  const hostUri =
-    Constants.expoConfig?.hostUri ||
-    Constants.manifest2?.extra?.expoGo?.debuggerHost ||
-    Constants.manifest?.debuggerHost;
-
-  if (typeof hostUri === "string" && hostUri.length > 0) {
-    const host = hostUri.split(":")[0];
-    if (host && host !== "localhost" && host !== "127.0.0.1") {
-      return `http://${host}:3001`;
-    }
-  }
-  return Platform.OS === "android"
-    ? "http://10.0.2.2:3001"
-    : "http://localhost:3001";
+  return PUBLIC_DEFAULT_SERVER_URL;
 }
 
 export const DEFAULT_SERVER_URL = detectDefaultServerUrl();
@@ -96,12 +84,13 @@ export async function saveServerUrl(url) {
 
 export async function loadServerUrl() {
   const saved = await AsyncStorage.getItem(SERVER_URL_STORAGE_KEY);
-  // If we previously saved a loopback/emulator address but Expo now knows the PC's LAN IP, prefer the LAN IP
+  // Upgrade old local/LAN addresses to the public cloud server automatically
   if (
     saved &&
-    (saved.includes("10.0.2.2") || saved.includes("localhost")) &&
-    !DEFAULT_SERVER_URL.includes("10.0.2.2") &&
-    !DEFAULT_SERVER_URL.includes("localhost")
+    (saved.includes("10.0.2.2") ||
+      saved.includes("localhost") ||
+      saved.includes("127.0.0.1") ||
+      /^http:\/\/(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(saved))
   ) {
     return DEFAULT_SERVER_URL;
   }

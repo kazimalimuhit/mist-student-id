@@ -235,7 +235,7 @@ export function LoginScreen({ deviceKeys, onPassIssued }) {
               ]}
             />
             <Text style={styles.drawerToggleText}>
-              {connected ? "Local server connected" : "Server & manual login"}
+              {connected ? "Server connected" : "Server & manual login"}
             </Text>
           </View>
           <Text style={styles.drawerChevron}>{showAdvanced ? "Hide" : "Edit"}</Text>
@@ -243,7 +243,7 @@ export function LoginScreen({ deviceKeys, onPassIssued }) {
 
         {(showAdvanced || !connected) && (
           <View style={styles.advancedCard}>
-            <Text style={styles.fieldLabel}>LOCAL DEMO SERVER</Text>
+            <Text style={styles.fieldLabel}>DEMO SERVER</Text>
             <View style={styles.row}>
               <TextInput
                 style={[styles.input, styles.flex1]}
@@ -251,7 +251,7 @@ export function LoginScreen({ deviceKeys, onPassIssued }) {
                 onChangeText={setServerUrl}
                 autoCapitalize="none"
                 autoCorrect={false}
-                placeholder="http://192.168.1.x:3001"
+                placeholder="https://mist-student-id-server.onrender.com"
                 placeholderTextColor="#9CA3AF"
               />
               <TouchableOpacity
