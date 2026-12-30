@@ -1,0 +1,16 @@
+{
+  "name": "@demo-id/server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DEMO Node.js + SQLite server for issuing Ed25519-signed student passes",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/server.test.js test/e2e.test.js"
+  },
+  "dependencies": {
+    "@demo-id/crypto": "*",
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}

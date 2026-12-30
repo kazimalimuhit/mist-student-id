@@ -1,0 +1,13 @@
+node_modules
+student-app
+guard-app
+.git
+.gitignore
+*.log
+server/data/demo.sqlite
+server/data/photos
+demo-student-id@1.0.0
+guard-app@1.0.0
+expo
+npm
+y

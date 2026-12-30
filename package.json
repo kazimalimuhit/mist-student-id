@@ -1,0 +1,18 @@
+{
+  "name": "demo-student-id",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DEMO offline digital student ID system for a university gate",
+  "workspaces": [
+    "packages/*",
+    "server"
+  ],
+  "scripts": {
+    "test:crypto": "npm --workspace=@demo-id/crypto test",
+    "test:server": "npm --workspace=@demo-id/server test",
+    "test": "npm run test:crypto && npm run test:server",
+    "start:server": "npm --workspace=@demo-id/server start",
+    "start:student": "npm --prefix student-app start",
+    "start:guard": "npm --prefix guard-app start"
+  }
+}

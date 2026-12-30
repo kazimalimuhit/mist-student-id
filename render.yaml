@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: mist-student-id-server
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Pin Ed25519 keys in Render Dashboard -> Environment so passes remain valid across restarts:
+      # - key: SERVER_PUBLIC_KEY
+      # - key: SERVER_PRIVATE_KEY
+      # Optional: redirect /download/*.apk to GitHub Releases or external links instead of bundled apks/:
+      # - key: STUDENT_APK_URL
+      # - key: GUARD_APK_URL

@@ -1,0 +1,27 @@
+node_modules/
+.expo/
+*.log
+.DS_Store
+
+# Android build artifacts (keep apks/*.apk)
+student-app/android/build/
+student-app/android/app/build/
+student-app/android/.gradle/
+student-app/android/.kotlin/
+student-app/android/.cxx/
+guard-app/android/build/
+guard-app/android/app/build/
+guard-app/android/.gradle/
+guard-app/android/.kotlin/
+guard-app/android/.cxx/
+
+# Local SQLite database & generated demo photos
+server/data/demo.sqlite
+server/data/photos/
+
+# Stray root temp files
+/demo-student-id@1.0.0
+/guard-app@1.0.0
+/expo
+/npm
+/y
